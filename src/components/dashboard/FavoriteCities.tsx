@@ -10,7 +10,7 @@ const FavoriteCities = () => {
 
   if (cities.length === 0) {
     return (
-      <section className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/30 p-6 text-center">
+      <section className="glass rounded-4xl border-dashed p-6 text-center">
         <p className="text-sm text-slate-400">
           No favorite cities yet. Tap the heart on any city to pin it here.
         </p>
@@ -41,7 +41,7 @@ const FavoriteCities = () => {
           : cities.map((c) => (
               <div
                 key={c.id}
-                className="h-24 animate-pulse rounded-2xl bg-slate-800/50"
+                className="h-24 animate-pulse rounded-4xl bg-white/[0.04]"
               />
             ))}
       </div>

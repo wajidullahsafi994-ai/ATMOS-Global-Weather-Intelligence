@@ -32,7 +32,7 @@ const MapWeatherPopup = ({ point, onClose, onSelectCity }: Props) => {
   }, [point.id, point.latitude, point.longitude]);
 
   return (
-    <div className="absolute bottom-6 left-1/2 z-[1000] w-72 -translate-x-1/2 rounded-2xl border border-slate-700 bg-slate-900/95 p-4 shadow-glass backdrop-blur">
+    <div className="absolute bottom-6 left-1/2 z-[1000] w-72 -translate-x-1/2 glass rounded-4xl p-5">
       <div className="mb-2 flex items-center justify-between">
         <p className="font-semibold text-white">{point.name}</p>
         <button onClick={onClose} className="text-slate-500 hover:text-white" aria-label="Close">

@@ -33,8 +33,8 @@ const WindChart = () => {
   if (series.length === 0) return null;
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-      <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">
+    <div className="glass rounded-4xl p-6">
+      <h3 className="mb-4 label-caps">
         Wind ({unit === 'kmh' ? 'km/h' : unit})
       </h3>
       <ResponsiveContainer width="100%" height={220}>

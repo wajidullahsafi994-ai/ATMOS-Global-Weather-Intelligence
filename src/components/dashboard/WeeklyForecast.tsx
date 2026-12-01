@@ -14,38 +14,39 @@ const WeeklyForecast = () => {
   const range = Math.max(weekMax - weekMin, 1);
 
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-      <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">
-        7-day forecast
-      </h3>
-      <ul className="divide-y divide-slate-800">
+    <section className="animate-fade-up glass rounded-4xl p-6" style={{ animationDelay: '120ms' }}>
+      <h3 className="label-caps mb-4">7-day forecast</h3>
+      <ul className="divide-y divide-white/[0.05]">
         {daily.map((d) => {
           const barStart = ((d.minTemperature - weekMin) / range) * 100;
-          const barWidth = ((d.maxTemperature - d.minTemperature) / range) * 100;
+          const barWidth = Math.max(
+            ((d.maxTemperature - d.minTemperature) / range) * 100,
+            6
+          );
           return (
-          <li key={d.date} className="flex items-center gap-4 py-3">
-            <div className="w-20">
-              <p className="text-sm font-medium text-white">{relativeDay(d.date)}</p>
-              <p className="text-xs text-slate-500">{formatDateShort(d.date)}</p>
-            </div>
-            <WeatherIcon condition={d.condition} size={36} />
-            <div className="ml-auto flex items-center gap-4">
-              <span className="text-xs text-atmos-300">
+            <li key={d.date} className="group flex items-center gap-4 py-3.5">
+              <div className="w-20">
+                <p className="text-sm font-medium text-white">{relativeDay(d.date)}</p>
+                <p className="text-[11px] text-slate-500">{formatDateShort(d.date)}</p>
+              </div>
+              <WeatherIcon condition={d.condition} size={32} />
+              <span className="ml-auto text-[11px] tabular-nums text-atmos-400/80">
                 {d.precipitationProbability}%
               </span>
-              <Temperature celsius={d.minTemperature} className="text-slate-400" />
-              <div className="relative h-1.5 w-16 overflow-hidden rounded-full bg-slate-800">
+              <Temperature celsius={d.minTemperature} className="display-num text-slate-500" />
+              <div className="relative h-1 w-20 overflow-hidden rounded-full bg-white/[0.06]">
                 <div
-                  className="absolute h-full rounded-full bg-gradient-to-r from-atmos-400 to-orange-400"
+                  className="absolute h-full rounded-full"
                   style={{
                     left: `${barStart}%`,
-                    width: `${Math.max(barWidth, 6)}%`,
+                    width: `${barWidth}%`,
+                    background:
+                      'linear-gradient(90deg, #4CC9F0, #FBBF24)',
                   }}
                 />
               </div>
-              <Temperature celsius={d.maxTemperature} className="text-white" />
-            </div>
-          </li>
+              <Temperature celsius={d.maxTemperature} className="display-num text-white" />
+            </li>
           );
         })}
       </ul>

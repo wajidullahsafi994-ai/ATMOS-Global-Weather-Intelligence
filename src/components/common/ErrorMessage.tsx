@@ -7,7 +7,7 @@ export default function ErrorMessage({ message, onRetry }: Props) {
   return (
     <div
       role="alert"
-      className="flex flex-col items-center gap-4 rounded-2xl border border-red-500/30 bg-red-500/10 p-8 text-center"
+      className="flex flex-col items-center gap-4 rounded-4xl border border-red-500/30 bg-red-500/10 p-8 text-center"
     >
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f87171" strokeWidth="2">
         <circle cx="12" cy="12" r="10" />

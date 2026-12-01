@@ -1,3 +1,4 @@
+import { ReactNode } from 'react';
 import { useWeatherStore } from '../../store/weatherStore';
 import { useAirQuality } from '../../hooks/useWeather';
 import { aqiMeta } from '../../services/airQualityService';
@@ -8,14 +9,17 @@ import { formatHour } from '../../utils/dateFormatter';
 const HighlightCard = ({
   title,
   children,
+  delay = '0ms',
 }: {
   title: string;
-  children: React.ReactNode;
+  children: ReactNode;
+  delay?: string;
 }) => (
-  <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-    <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
-      {title}
-    </h3>
+  <div
+    className="glass glass-hover animate-fade-up rounded-4xl p-6"
+    style={{ animationDelay: delay }}
+  >
+    <h3 className="label-caps mb-4">{title}</h3>
     {children}
   </div>
 );
@@ -34,48 +38,55 @@ const WeatherHighlights = () => {
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <HighlightCard title="Sunrise & Sunset">
+      <HighlightCard title="Sun" delay="40ms">
         <div className="flex items-center justify-around">
           <div className="text-center">
-            <p className="text-lg font-medium text-atmos-300">{formatHour(today.sunrise)}</p>
-            <p className="text-xs text-slate-500">Sunrise</p>
+            <p className="display-num text-2xl text-atmos-400">{formatHour(today.sunrise)}</p>
+            <p className="mt-1 text-[11px] text-slate-500">Sunrise</p>
           </div>
           <div className="text-center">
-            <p className="text-lg font-medium text-orange-300">{formatHour(today.sunset)}</p>
-            <p className="text-xs text-slate-500">Sunset</p>
+            <p className="display-num text-2xl text-amber-300">{formatHour(today.sunset)}</p>
+            <p className="mt-1 text-[11px] text-slate-500">Sunset</p>
           </div>
         </div>
       </HighlightCard>
 
-      <HighlightCard title="Wind">
-        <div className="flex items-center gap-4">
-          <svg width="44" height="44" viewBox="0 0 24 24" className="text-atmos-400" style={{ transform: `rotate(${current.windDirection}deg)` }}>
-            <path d="M12 3v18M12 3l-4 4M12 3l4 4" stroke="currentColor" strokeWidth="1.5" fill="none" />
-          </svg>
+      <HighlightCard title="Wind" delay="80ms">
+        <div className="flex items-center gap-5">
+          <div
+            className="flex h-12 w-12 items-center justify-center rounded-2xl bg-atmos-500/10 text-atmos-400"
+            style={{ transform: `rotate(${current.windDirection}deg)` }}
+          >
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+              <path d="M12 3v18M12 3l-4 4M12 3l4 4" />
+            </svg>
+          </div>
           <div>
-            <p className="text-2xl font-medium text-white">
+            <p className="display-num text-3xl text-white">
               {formatWind(current.windSpeed, windUnit)}
             </p>
-            <p className="text-xs text-slate-500">
-              From {windDirectionLabel(current.windDirection)}
+            <p className="text-[11px] text-slate-500">
+              From {windDirectionLabel(current.windDirection)} · gusts{' '}
+              {formatWind(current.windGusts, windUnit)}
             </p>
           </div>
         </div>
       </HighlightCard>
 
-      <HighlightCard title="Air Quality">
+      <HighlightCard title="Air quality" delay="120ms">
         {aqiInfo ? (
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-5">
             <span
-              className="flex h-12 w-12 items-center justify-center rounded-full text-lg font-bold text-slate-950"
+              className="display-num flex h-14 w-14 items-center justify-center rounded-2xl text-xl text-night-950"
               style={{ backgroundColor: aqiInfo.color }}
             >
               {Math.round(aqi!.europeanAqi)}
             </span>
             <div>
               <p className="text-lg font-medium text-white">{aqiInfo.label}</p>
-              <p className="text-xs text-slate-500">
-                PM2.5 {aqi!.pm2_5.toFixed(1)} · PM10 {aqi!.pm10.toFixed(1)}
+              <p className="text-[11px] tabular-nums text-slate-500">
+                PM2.5 {aqi!.pm2_5.toFixed(1)} · PM10 {aqi!.pm10.toFixed(1)} · O₃{' '}
+                {aqi!.ozone.toFixed(0)}
               </p>
             </div>
           </div>
@@ -84,13 +95,18 @@ const WeatherHighlights = () => {
         )}
       </HighlightCard>
 
-      <HighlightCard title="UV Index">
-        <p className="text-2xl font-medium text-white">{today.uvIndexMax.toFixed(1)}</p>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-800">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-green-400 via-yellow-400 to-red-500"
-            style={{ width: `${Math.min(today.uvIndexMax * 10, 100)}%` }}
-          />
+      <HighlightCard title="UV index" delay="160ms">
+        <div className="flex items-center gap-5">
+          <p className="display-num text-3xl text-white">{today.uvIndexMax.toFixed(1)}</p>
+          <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+            <div
+              className="h-full rounded-full"
+              style={{
+                width: `${Math.min(today.uvIndexMax * 10, 100)}%`,
+                background: 'linear-gradient(90deg, #34d399, #fbbf24, #ef4444)',
+              }}
+            />
+          </div>
         </div>
       </HighlightCard>
     </div>

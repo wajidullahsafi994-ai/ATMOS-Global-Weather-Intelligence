@@ -17,7 +17,7 @@ const FavoriteCard = ({ snapshot, onSelect, onRemove, compact }: Props) => {
   return (
     <button
       onClick={onSelect}
-      className={`group relative w-full overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50 text-left transition hover:border-atmos-500/40 ${
+      className={`glass glass-hover group relative w-full overflow-hidden rounded-4xl text-left ${
         compact ? 'p-4' : 'p-5'
       }`}
     >
@@ -45,16 +45,16 @@ const FavoriteCard = ({ snapshot, onSelect, onRemove, compact }: Props) => {
       )}
 
       <p className="font-medium text-white">{city.name}</p>
-      <p className="text-xs text-slate-500">
+      <p className="mt-0.5 text-[11px] text-slate-500">
         {[city.admin1, city.country].filter(Boolean).join(', ')}
       </p>
       <div className="mt-3 flex items-center justify-between">
         {temperature !== null ? (
-          <Temperature celsius={temperature} size="lg" className="text-white" />
+          <Temperature celsius={temperature} size="lg" className="display-num text-white" />
         ) : (
-          <span className="text-2xl text-slate-600">–</span>
+          <span className="display-num text-2xl text-slate-600">–</span>
         )}
-        <WeatherIcon condition={cond} size={compact ? 32 : 44} />
+        <WeatherIcon condition={cond} size={compact ? 30 : 40} />
       </div>
     </button>
   );

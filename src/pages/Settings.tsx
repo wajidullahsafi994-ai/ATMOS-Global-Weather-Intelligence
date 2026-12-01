@@ -4,8 +4,8 @@ import { useWeatherStore } from '../store/weatherStore';
 import { TemperatureUnit, WindUnit } from '../types/weather';
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
-    <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-500">
+  <section className="glass rounded-4xl p-6">
+    <h2 className="mb-4 label-caps">
       {title}
     </h2>
     {children}
@@ -59,7 +59,7 @@ const Settings = () => {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <h1 className="text-2xl font-semibold text-white">Settings</h1>
+      <h1 className="text-3xl font-light tracking-tight text-white">Settings</h1>
 
       <Section title="Units">
         <div className="mb-4">

@@ -5,6 +5,7 @@ import WeeklyForecast from '../components/dashboard/WeeklyForecast';
 import WeatherDetails from '../components/dashboard/WeatherDetails';
 import FavoriteCities from '../components/dashboard/FavoriteCities';
 import TemperatureChart from '../components/charts/TemperatureChart';
+import WeatherOrb from '../components/common/WeatherOrb';
 import { useWeatherStore } from '../store/weatherStore';
 
 const Dashboard = () => {
@@ -12,13 +13,22 @@ const Dashboard = () => {
 
   if (!hasCity) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
-        <img src="/logo/atmos-logo.svg" alt="" className="h-20 w-20" />
-        <h1 className="text-3xl font-semibold text-white">Welcome to ATMOS</h1>
-        <p className="max-w-md text-slate-400">
-          Search for a city (top bar) or use the locator button to see live
-          weather, forecasts, charts and air quality.
-        </p>
+      <div className="scene flex min-h-[70vh] flex-col items-center justify-center gap-6 text-center">
+        <WeatherOrb condition="partly-cloudy" size={180} className="animate-float-y" />
+        <div>
+          <p className="label-caps">Global Weather Intelligence</p>
+          <h1 className="mt-2 text-4xl font-light tracking-tight text-white">
+            A beautiful weather experience
+          </h1>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-400">
+            Press{' '}
+            <kbd className="rounded-md border border-white/10 bg-white/[0.05] px-1.5 py-0.5 text-[11px]">
+              /
+            </kbd>{' '}
+            to search any city on Earth, or tap the locator in the header to use
+            your current position.
+          </p>
+        </div>
       </div>
     );
   }

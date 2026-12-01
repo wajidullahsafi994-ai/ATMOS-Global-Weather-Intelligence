@@ -29,13 +29,11 @@ const WeatherDetails = () => {
   ];
 
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-      <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">
-        Details
-      </h3>
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-3">
+    <section className="glass animate-fade-up rounded-4xl p-6" style={{ animationDelay: '160ms' }}>
+      <h3 className="label-caps mb-5">Details</h3>
+      <dl className="grid grid-cols-2 gap-x-8 gap-y-4">
         {rows.map(([label, value]) => (
-          <div key={label} className="flex items-center justify-between border-b border-slate-800/60 pb-2">
+          <div key={label} className="flex items-center justify-between border-b border-white/[0.05] pb-2.5">
             <dt className="text-sm text-slate-400">{label}</dt>
             <dd className="text-sm font-medium text-white">
               {label === 'Feels like' ? (

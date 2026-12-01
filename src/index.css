@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -11,29 +11,120 @@ body,
 }
 
 body {
-  @apply bg-slate-950 font-sans text-slate-100 antialiased;
+  @apply bg-night-950 font-sans text-slate-100 antialiased;
 }
 
-/* Leaflet dark theme tweaks */
+/* ---- Aurora background ---- */
+.aurora-bg {
+  background:
+    radial-gradient(60rem 40rem at 15% -10%, rgba(47, 168, 224, 0.16), transparent 60%),
+    radial-gradient(50rem 36rem at 85% 0%, rgba(139, 124, 246, 0.14), transparent 60%),
+    radial-gradient(44rem 30rem at 50% 110%, rgba(76, 201, 240, 0.1), transparent 60%),
+    #07080C;
+}
+
+.aurora-blob {
+  @apply pointer-events-none absolute rounded-full blur-3xl;
+  will-change: transform;
+}
+
+/* ---- Glass system ---- */
+.glass {
+  @apply border border-white/[0.07] bg-white/[0.04] backdrop-blur-xl;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 20px 40px -12px rgba(0, 0, 0, 0.55);
+}
+
+.glass-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s
+      cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s;
+}
+
+.glass-hover:hover {
+  transform: translateY(-4px);
+  background-color: rgba(255, 255, 255, 0.065);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 28px 56px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* ---- 3D ---- */
+.scene {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.tilt-card {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: perspective(900px) rotateX(0deg) rotateY(0deg);
+}
+
+.tilt-card:hover {
+  transform: perspective(900px) rotateX(3deg) rotateY(-4deg) translateY(-3px);
+}
+
+/* ---- Weather orb ---- */
+.orb-sphere {
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.05) 32%,
+    rgba(10, 14, 22, 0.4) 68%,
+    rgba(6, 8, 13, 0.85) 100%
+  );
+  box-shadow: inset 0 -18px 40px rgba(0, 0, 0, 0.45),
+    0 0 60px 6px rgba(76, 201, 240, 0.25);
+}
+
+.orb-sphere-warm {
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 236, 190, 0.35) 0%,
+    rgba(251, 191, 36, 0.14) 34%,
+    rgba(10, 14, 22, 0.4) 68%,
+    rgba(6, 8, 13, 0.85) 100%
+  );
+  box-shadow: inset 0 -18px 40px rgba(0, 0, 0, 0.45),
+    0 0 70px 8px rgba(251, 191, 36, 0.28);
+}
+
+.orb-ring {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+/* ---- Typographic details ---- */
+.label-caps {
+  @apply text-[10px] font-semibold uppercase tracking-widest2 text-slate-500;
+}
+
+.display-num {
+  font-variant-numeric: tabular-nums;
+  @apply font-extralight tracking-tight;
+}
+
+/* ---- Leaflet dark theme ---- */
 .leaflet-container {
-  background: #0f172a;
+  background: #0b0e14;
 }
 
 .leaflet-tooltip {
-  background: #0f172a !important;
-  border: 1px solid #334155 !important;
+  background: rgba(17, 23, 37, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
   color: #f1f5f9 !important;
-  border-radius: 8px !important;
+  border-radius: 10px !important;
 }
 
 .leaflet-tooltip-top::before {
-  border-top-color: #334155 !important;
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
 }
 
-/* Scrollbars */
+/* ---- Scrollbars ---- */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -41,20 +132,14 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply rounded-full bg-slate-700;
+  @apply rounded-full bg-white/10;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-600;
+  @apply bg-white/20;
 }
 
-/* Smooth page feel */
-* {
-  transition-property: background-color, border-color;
-  transition-duration: 150ms;
-}
-
-/* Animations-off mode (Settings toggle) */
+/* ---- Animations-off mode (Settings toggle) ---- */
 .no-anim *,
 .no-anim *::before,
 .no-anim *::after {

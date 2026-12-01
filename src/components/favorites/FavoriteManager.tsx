@@ -12,7 +12,7 @@ const FavoriteManager = () => {
 
   if (cities.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/30 p-12 text-center">
+      <div className="glass rounded-4xl border-dashed p-12 text-center">
         <p className="text-slate-400">
           No favorites yet. Search a city and tap the heart to save it here.
         </p>

@@ -10,46 +10,51 @@ const LINKS = [
 ];
 
 const Sidebar = () => (
-  <aside className="fixed inset-y-0 left-0 z-30 hidden w-20 flex-col items-center gap-2 border-r border-slate-800 bg-slate-900/95 py-6 md:flex md:w-20 lg:w-56 lg:items-stretch">
-    <NavLink to="/" className="mb-8 flex flex-col items-center gap-2 md:flex-row md:gap-3">
-      <img src="/logo/atmos-logo.svg" alt="ATMOS logo" className="h-10 w-10" />
-      <span className="hidden text-xl font-bold tracking-widest text-white md:block">
+  <aside className="fixed inset-y-0 left-0 z-30 hidden w-20 flex-col items-center gap-1.5 border-r border-white/[0.06] bg-night-900/60 py-7 backdrop-blur-2xl md:flex md:w-20 lg:w-60 lg:items-stretch lg:px-4">
+    <NavLink
+      to="/"
+      className="mb-10 flex flex-col items-center gap-3 lg:flex-row lg:pl-2"
+    >
+      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-atmos-400/30 to-violet-accent/20 ring-1 ring-white/10">
+        <img src="/logo/atmos-logo.svg" alt="ATMOS logo" className="h-7 w-7" />
+      </span>
+      <span className="hidden text-[15px] font-semibold tracking-[0.3em] text-white lg:block">
         ATMOS
       </span>
     </NavLink>
 
-    <nav className="flex w-full flex-col gap-1 px-3">
+    <nav className="flex w-full flex-col gap-1">
       {LINKS.map(({ to, label, icon }) => (
         <NavLink
           key={to}
           to={to}
           className={({ isActive }) =>
-            `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+            `group flex items-center gap-3.5 rounded-2xl px-3.5 py-3 text-[13px] font-medium transition-all duration-300 ${
               isActive
-                ? 'bg-atmos-500/20 text-atmos-300'
-                : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                ? 'bg-white/[0.07] text-atmos-300 shadow-glass'
+                : 'text-slate-500 hover:bg-white/[0.04] hover:text-slate-200'
             }`
           }
         >
           <svg
-            width="20"
-            height="20"
+            width="19"
+            height="19"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.8"
+            strokeWidth="1.7"
             strokeLinecap="round"
             strokeLinejoin="round"
           >
             <path d={icon} />
           </svg>
-          <span className="hidden md:block">{label}</span>
+          <span className="hidden lg:block">{label}</span>
         </NavLink>
       ))}
     </nav>
 
-    <div className="mt-auto hidden px-6 text-xs text-slate-500 md:block">
-      Powered by Open-Meteo
+    <div className="mt-auto hidden px-3 text-[10px] uppercase tracking-widest2 text-slate-600 lg:block">
+      Global Weather Intelligence
     </div>
   </aside>
 );

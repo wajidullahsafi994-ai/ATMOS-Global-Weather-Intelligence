@@ -32,11 +32,11 @@ const ForecastDetails = () => {
         return (
           <div
             key={day.date}
-            className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50"
+            className="glass overflow-hidden rounded-4xl"
           >
             <button
               onClick={() => toggle(day.date)}
-              className="flex w-full items-center gap-4 p-4 text-left transition hover:bg-slate-800/40"
+              className="flex w-full items-center gap-4 p-4 text-left transition hover:bg-white/[0.04]"
             >
               <div className="w-24">
                 <p className="font-medium text-white">{relativeDay(day.date)}</p>
@@ -65,7 +65,7 @@ const ForecastDetails = () => {
             </button>
 
             {expanded && (
-              <div className="border-t border-slate-800 p-4">
+              <div className="border-t border-white/[0.06] p-4">
                 <div className="mb-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
                   <div>
                     <p className="text-xs text-slate-500">Sunrise</p>
@@ -88,7 +88,7 @@ const ForecastDetails = () => {
                   {hours.map((h) => (
                     <div
                       key={h.time}
-                      className="flex min-w-[64px] flex-col items-center gap-1.5 rounded-xl bg-slate-800/50 p-2"
+                      className="flex min-w-[64px] flex-col items-center gap-1.5 rounded-2xl bg-white/[0.05] p-2"
                     >
                       <span className="text-[11px] text-slate-400">
                         {formatHour(h.time)}

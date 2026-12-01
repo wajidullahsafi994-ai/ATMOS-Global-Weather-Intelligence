@@ -15,7 +15,7 @@ const Forecast = () => {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold text-white">
+      <h1 className="text-3xl font-light tracking-tight text-white">
         Forecast · {city.name}
         <span className="ml-2 text-base font-normal text-slate-400">7 days</span>
       </h1>

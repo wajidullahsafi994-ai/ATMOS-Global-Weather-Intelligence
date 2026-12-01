@@ -78,7 +78,7 @@ const GlobalWeatherMap = () => {
   }, []);
 
   return (
-    <div className="relative h-[calc(100vh-12rem)] min-h-[480px] overflow-hidden rounded-2xl border border-slate-800">
+    <div className="relative h-[calc(100vh-12rem)] min-h-[480px] overflow-hidden rounded-4xl border border-white/[0.08]">
       <MapContainer
         center={center}
         zoom={2}

@@ -41,7 +41,7 @@ const ExploreWorld = () => {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold text-white">Explore the World</h1>
+      <h1 className="text-3xl font-light tracking-tight text-white">Explore the World</h1>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {loading &&
@@ -51,9 +51,9 @@ const ExploreWorld = () => {
           <button
             key={city.id}
             onClick={() => open(city)}
-            className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50 text-left transition hover:border-atmos-500/40"
+            className="glass glass-hover tilt-card group overflow-hidden rounded-4xl text-left"
           >
-            <CityImage city={city} height="h-36" />
+            <CityImage city={city} height="h-40" />
             <div className="p-4">
               <p className="font-medium text-white">{city.name}</p>
               <p className="text-xs text-slate-500">

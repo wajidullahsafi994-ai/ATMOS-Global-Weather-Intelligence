@@ -9,24 +9,24 @@ const LINKS = [
 ];
 
 const MobileNavigation = () => (
-  <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-slate-800 bg-slate-900/95 py-2 backdrop-blur-md md:hidden">
+  <nav className="fixed inset-x-4 bottom-4 z-30 flex items-center justify-around rounded-4xl border border-white/[0.07] bg-night-900/80 py-2.5 shadow-glass backdrop-blur-2xl md:hidden">
     {LINKS.map(({ to, label, icon }) => (
       <NavLink
         key={to}
         to={to}
         className={({ isActive }) =>
-          `flex flex-col items-center gap-1 px-3 py-1 text-xs ${
+          `flex flex-col items-center gap-1 rounded-2xl px-3 py-1 text-[10px] font-medium transition ${
             isActive ? 'text-atmos-300' : 'text-slate-500'
           }`
         }
       >
         <svg
-          width="22"
-          height="22"
+          width="21"
+          height="21"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.8"
+          strokeWidth="1.7"
           strokeLinecap="round"
           strokeLinejoin="round"
         >

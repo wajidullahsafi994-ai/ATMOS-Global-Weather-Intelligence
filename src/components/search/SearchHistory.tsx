@@ -24,7 +24,7 @@ const SearchHistory = ({ history, onSelect, onClear }: Props) => (
         <li key={city.id}>
           <button
             onClick={() => onSelect(city.id)}
-            className="rounded-full border border-slate-700 px-3 py-1.5 text-sm text-slate-300 transition hover:border-atmos-500/50 hover:text-white"
+            className="glass rounded-full px-3 py-1.5 text-sm text-slate-300 transition hover:border-atmos-500/50 hover:text-white"
           >
             {city.name}
             <span className="ml-2 text-xs text-slate-500">{city.countryCode}</span>
