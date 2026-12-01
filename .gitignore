@@ -1,0 +1,41 @@
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Dependencies ---
+node_modules/
+venv/
+.venv/
+
+# --- Build output ---
+dist/
+build/
+.vite/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- IDE / editor temporary files ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.history/
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Logs & caches ---
+*.log
+npm-debug.log*
+.cache/
+coverage/
+
+# --- TypeScript build info ---
+*.tsbuildinfo
