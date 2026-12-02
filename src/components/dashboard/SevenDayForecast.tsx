@@ -33,13 +33,13 @@ const SevenDayForecast = () => {
   };
 
   return (
-    <div className="bg-navy-900/60 backdrop-blur-sm border border-navy-800/50 rounded-3xl p-6 h-[400px] flex flex-col">
+    <div className="bg-white backdrop-blur-sm border border-gray-200 rounded-3xl p-6 h-[400px] flex flex-col shadow-lg">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-semibold text-white">7-Day Forecast</h3>
+        <h3 className="text-lg font-semibold text-gray-800">7-Day Forecast</h3>
         <Link
           to="/forecast"
-          className="flex items-center gap-1 text-sm text-primary hover:text-primary-light transition-colors"
+          className="flex items-center gap-1 text-sm text-primary hover:text-primary-dark transition-colors"
         >
           View Details
           <ArrowRight className="w-4 h-4" strokeWidth={2} />
@@ -51,11 +51,11 @@ const SevenDayForecast = () => {
         {week.map((d) => (
           <div
             key={d.date}
-            className="flex items-center justify-between py-2 hover:bg-navy-800/30 rounded-lg px-2 transition-colors"
+            className="flex items-center justify-between py-2 hover:bg-sky-50 rounded-lg px-2 transition-colors"
           >
             {/* Day and Date */}
             <div className="w-16">
-              <div className="text-sm font-semibold text-white">
+              <div className="text-sm font-semibold text-gray-800">
                 {getDayName(d.date)}
               </div>
               <div className="text-xs text-gray-500">
@@ -72,12 +72,12 @@ const SevenDayForecast = () => {
             <div className="flex items-center gap-3">
               <Temperature
                 celsius={d.maxTemperature}
-                className="text-sm font-semibold text-white"
+                className="text-sm font-semibold text-gray-800"
               />
-              <div className="w-8 h-1 bg-gradient-to-r from-primary/40 to-primary/10 rounded-full" />
+              <div className="w-8 h-1 bg-gradient-to-r from-primary/50 to-primary/20 rounded-full" />
               <Temperature
                 celsius={d.minTemperature}
-                className="text-sm text-gray-400"
+                className="text-sm text-gray-500"
               />
             </div>
           </div>

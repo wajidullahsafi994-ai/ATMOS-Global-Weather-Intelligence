@@ -87,19 +87,19 @@ const HourlyChart = () => {
   const { linePath, areaPath, points } = createPath();
 
   return (
-    <div className="bg-navy-900/60 backdrop-blur-sm border border-navy-800/50 rounded-3xl p-6">
+    <div className="bg-white backdrop-blur-sm border border-gray-200 rounded-3xl p-6 shadow-lg">
       {/* Header with tabs */}
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-semibold text-white">24-Hour Temperature</h3>
+        <h3 className="text-lg font-semibold text-gray-800">24-Hour Temperature</h3>
         
         {/* Tabs */}
-        <div className="flex items-center gap-1 bg-navy-800/40 border border-navy-700/50 rounded-full p-1">
+        <div className="flex items-center gap-1 bg-sky-50 border border-sky-200 rounded-full p-1">
           <button
             onClick={() => setActiveTab('temp')}
             className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all ${
               activeTab === 'temp'
-                ? 'bg-primary text-white'
-                : 'text-gray-400 hover:text-white'
+                ? 'bg-primary text-white shadow-md'
+                : 'text-gray-600 hover:text-gray-900'
             }`}
           >
             Temp
@@ -108,8 +108,8 @@ const HourlyChart = () => {
             onClick={() => setActiveTab('rain')}
             className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all ${
               activeTab === 'rain'
-                ? 'bg-primary text-white'
-                : 'text-gray-400 hover:text-white'
+                ? 'bg-primary text-white shadow-md'
+                : 'text-gray-600 hover:text-gray-900'
             }`}
           >
             Rain
@@ -118,8 +118,8 @@ const HourlyChart = () => {
             onClick={() => setActiveTab('wind')}
             className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all ${
               activeTab === 'wind'
-                ? 'bg-primary text-white'
-                : 'text-gray-400 hover:text-white'
+                ? 'bg-primary text-white shadow-md'
+                : 'text-gray-600 hover:text-gray-900'
             }`}
           >
             Wind
@@ -137,8 +137,8 @@ const HourlyChart = () => {
           {/* Gradient definition */}
           <defs>
             <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#00A8FF" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="#00A8FF" stopOpacity="0" />
+              <stop offset="0%" stopColor="#03A9F4" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="#03A9F4" stopOpacity="0" />
             </linearGradient>
           </defs>
 
@@ -149,7 +149,7 @@ const HourlyChart = () => {
           <path
             d={linePath}
             fill="none"
-            stroke="#00A8FF"
+            stroke="#03A9F4"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -162,13 +162,13 @@ const HourlyChart = () => {
                 cx={points[peak.index].x}
                 cy={points[peak.index].y}
                 r="4"
-                fill="#00A8FF"
+                fill="#03A9F4"
               />
               <text
                 x={points[peak.index].x}
                 y={points[peak.index].y - 12}
                 textAnchor="middle"
-                fill="#00A8FF"
+                fill="#03A9F4"
                 fontSize="12"
                 fontWeight="600"
               >

@@ -5,32 +5,42 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Deep navy background from Dribbble reference
-        navy: {
-          950: '#0A1628', // Main background
-          900: '#0D1B30',
-          800: '#112038',
-          700: '#16294A',
-          600: '#1E3558',
-          500: '#2A4467',
+        // Light sky blue theme from new reference
+        sky: {
+          50: '#F0F9FF',
+          100: '#E0F2FE',
+          200: '#BAE6FD',
+          300: '#7DD3FC',
+          400: '#38BDF8',
+          500: '#0EA5E9',
+          600: '#0284C7',
+          700: '#0369A1',
+          800: '#075985',
+          900: '#0C4A6E',
         },
-        // Bright cyan/blue accent from reference
+        cream: {
+          50: '#FDFCFB',
+          100: '#F5F1E8',
+          200: '#EDE6D8',
+          300: '#E5D9C5',
+        },
+        // Bright cyan/blue accent
         primary: {
-          light: '#5BC4FF',
-          DEFAULT: '#00A8FF', // Active blue from reference
-          dark: '#0088CC',
+          light: '#4FC3F7',
+          DEFAULT: '#03A9F4', // Bright blue from reference
+          dark: '#0288D1',
         },
-        // Purple gradient for AI Assistant card
+        // Purple for special elements
         purple: {
-          light: '#A78BFA',
-          DEFAULT: '#8B7CF6',
-          dark: '#6D5DD8',
+          light: '#BA68C8',
+          DEFAULT: '#9C27B0',
+          dark: '#7B1FA2',
           gradient: {
-            from: '#7C5FED',
-            to: '#5E42C7',
+            from: '#9C27B0',
+            to: '#673AB7',
           },
         },
-        // Heat map colors for global map
+        // Heat map colors (keep existing)
         heat: {
           cold: '#4472CA',
           cool: '#5FB3DA',

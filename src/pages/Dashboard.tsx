@@ -20,12 +20,12 @@ const Dashboard = () => {
           <p className="text-xs uppercase tracking-widest text-gray-500">
             Global Weather Intelligence
           </p>
-          <h1 className="mt-2 text-4xl font-light tracking-tight text-white">
+          <h1 className="mt-2 text-4xl font-light tracking-tight text-gray-800">
             A beautiful weather experience
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-400">
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-600">
             Press{' '}
-            <kbd className="rounded-md border border-navy-700 bg-navy-800 px-1.5 py-0.5 text-[11px]">
+            <kbd className="rounded-md border border-gray-300 bg-white px-1.5 py-0.5 text-[11px]">
               /
             </kbd>{' '}
             to search any city on Earth

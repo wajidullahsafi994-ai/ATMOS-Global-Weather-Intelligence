@@ -23,13 +23,10 @@ const MainLayout = () => {
 
   return (
     <div
-      className={`relative min-h-screen bg-navy-950 text-slate-100 ${
+      className={`relative min-h-screen bg-gradient-to-br from-sky-100 via-sky-50 to-blue-50 text-gray-800 ${
         animationsEnabled ? '' : 'no-anim'
       }`}
     >
-      {/* Subtle gradient overlay */}
-      <div className="fixed inset-0 bg-gradient-to-br from-navy-900/50 via-transparent to-purple-dark/10 pointer-events-none" />
-
       <div className="relative">
         <Sidebar />
         <div className="ml-32">

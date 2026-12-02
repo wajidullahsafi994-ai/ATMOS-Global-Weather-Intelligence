@@ -11,7 +11,7 @@ body,
 }
 
 body {
-  @apply bg-navy-950 font-sans text-slate-100 antialiased;
+  @apply bg-gradient-to-br from-sky-100 via-sky-50 to-blue-50 font-sans text-gray-800 antialiased;
 }
 
 /* ---- Aurora background ---- */

@@ -20,17 +20,17 @@ const Sidebar = () => {
   const location = useLocation();
 
   return (
-    <div className="fixed left-0 top-0 h-screen w-32 bg-navy-900 border-r border-navy-700/50 flex flex-col">
+    <div className="fixed left-0 top-0 h-screen w-32 bg-cream-100 border-r border-cream-200 flex flex-col shadow-sm">
       {/* Logo */}
-      <div className="p-6 border-b border-navy-700/30">
+      <div className="p-6 border-b border-cream-200">
         <Link to="/" className="flex flex-col items-center gap-2">
           <div className="relative">
             <Cloud className="w-10 h-10 text-primary" strokeWidth={2.5} />
             <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full" />
           </div>
           <div className="text-center">
-            <div className="text-white font-bold text-lg tracking-tight">ATMOS</div>
-            <div className="text-[9px] text-gray-400 leading-tight">
+            <div className="text-gray-800 font-bold text-lg tracking-tight">ATMOS</div>
+            <div className="text-[9px] text-gray-500 leading-tight">
               Global Weather Intelligence
             </div>
           </div>
@@ -54,7 +54,7 @@ const Sidebar = () => {
                     ${
                       isActive
                         ? 'bg-primary text-white shadow-lg shadow-primary/30'
-                        : 'text-gray-400 hover:text-white hover:bg-navy-800'
+                        : 'text-gray-600 hover:text-gray-900 hover:bg-white/60'
                     }
                   `}
                 >
@@ -70,7 +70,7 @@ const Sidebar = () => {
       </nav>
 
       {/* Bottom Globe Illustration */}
-      <div className="p-4 border-t border-navy-700/30">
+      <div className="p-4 border-t border-cream-200">
         <div className="relative">
           {/* Globe */}
           <div className="relative w-16 h-16 mx-auto mb-3">
@@ -89,7 +89,7 @@ const Sidebar = () => {
 
           {/* Tagline */}
           <div className="text-center text-[9px] leading-tight text-gray-500">
-            <div className="font-semibold text-gray-400">One World.</div>
+            <div className="font-semibold text-gray-600">One World.</div>
             <div>Every Weather.</div>
             <div>Real-Time Intelligence.</div>
           </div>
