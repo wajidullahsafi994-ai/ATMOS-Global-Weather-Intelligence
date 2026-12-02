@@ -13,6 +13,7 @@ interface SettingsState {
   setUse24Hour: (value: boolean) => void;
   setDarkMode: (value: boolean) => void;
   setAnimationsEnabled: (value: boolean) => void;
+  toggleDarkMode: () => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -21,13 +22,14 @@ export const useSettingsStore = create<SettingsState>()(
       temperatureUnit: 'celsius',
       windUnit: 'kmh',
       use24Hour: false,
-      darkMode: true,
+      darkMode: false, // Default to light mode
       animationsEnabled: true,
       setTemperatureUnit: (unit) => set({ temperatureUnit: unit }),
       setWindUnit: (unit) => set({ windUnit: unit }),
       setUse24Hour: (value) => set({ use24Hour: value }),
       setDarkMode: (value) => set({ darkMode: value }),
       setAnimationsEnabled: (value) => set({ animationsEnabled: value }),
+      toggleDarkMode: () => set((state) => ({ darkMode: !state.darkMode })),
     }),
     { name: 'atmos-settings' }
   )
