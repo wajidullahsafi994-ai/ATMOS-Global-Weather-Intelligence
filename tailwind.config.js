@@ -5,22 +5,37 @@ export default {
   theme: {
     extend: {
       colors: {
-        night: {
-          950: '#07080C',
-          900: '#0B0E14',
-          800: '#111725',
-          700: '#1A2233',
-          600: '#273246',
-          500: '#3A4761',
+        // Deep navy background from Dribbble reference
+        navy: {
+          950: '#0A1628', // Main background
+          900: '#0D1B30',
+          800: '#112038',
+          700: '#16294A',
+          600: '#1E3558',
+          500: '#2A4467',
         },
-        atmos: {
-          300: '#7DE0FF',
-          400: '#4CC9F0',
-          500: '#2FA8E0',
-          600: '#1E7FB8',
+        // Bright cyan/blue accent from reference
+        primary: {
+          light: '#5BC4FF',
+          DEFAULT: '#00A8FF', // Active blue from reference
+          dark: '#0088CC',
         },
-        violet: {
-          accent: '#8B7CF6',
+        // Purple gradient for AI Assistant card
+        purple: {
+          light: '#A78BFA',
+          DEFAULT: '#8B7CF6',
+          dark: '#6D5DD8',
+          gradient: {
+            from: '#7C5FED',
+            to: '#5E42C7',
+          },
+        },
+        // Heat map colors for global map
+        heat: {
+          cold: '#4472CA',
+          cool: '#5FB3DA',
+          warm: '#FDB462',
+          hot: '#E94B4B',
         },
       },
       fontFamily: {

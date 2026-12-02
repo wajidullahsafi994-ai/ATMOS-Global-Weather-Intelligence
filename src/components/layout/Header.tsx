@@ -1,60 +1,73 @@
+import { Moon, Sun, Search } from 'lucide-react';
 import { useWeatherStore } from '../../store/weatherStore';
-import { useGeolocation } from '../../hooks/useGeolocation';
+import { useSettingsStore } from '../../store/settingsStore';
 
 interface Props {
   onSearchClick: () => void;
 }
 
 const Header = ({ onSearchClick }: Props) => {
-  const { selectCity, selectedCity } = useWeatherStore();
-  const { loading, request } = useGeolocation();
+  const { selectedCity } = useWeatherStore();
+  const { darkMode, setDarkMode, temperatureUnit, setTemperatureUnit } = useSettingsStore();
 
-  const handleLocate = async () => {
-    const located = await request();
-    if (located) selectCity(located);
+  const toggleTheme = () => {
+    setDarkMode(!darkMode);
   };
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center gap-4 border-b border-white/[0.06] bg-night-950/60 px-4 backdrop-blur-2xl md:px-8">
-      <div className="flex items-center gap-3 md:hidden">
-        <img src="/logo/atmos-logo.svg" alt="" className="h-8 w-8" />
-        <span className="text-sm font-semibold tracking-[0.25em] text-white">ATMOS</span>
-      </div>
-
+    <header className="sticky top-0 z-20 flex h-20 items-center gap-4 px-6 bg-navy-950/80 backdrop-blur-xl border-b border-navy-800/50">
+      {/* Search Bar */}
       <button
         onClick={onSearchClick}
-        className="glass glass-hover ml-auto flex max-w-md flex-1 items-center gap-2.5 rounded-full px-4 py-2.5 text-left text-[13px] text-slate-500 md:ml-0"
+        className="flex-1 max-w-2xl flex items-center gap-3 px-5 py-3 bg-navy-800/40 hover:bg-navy-800/60 border border-navy-700/50 rounded-full text-left transition-all duration-200"
       >
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <circle cx="11" cy="11" r="7" />
-          <path d="M21 21l-4.3-4.3" />
-        </svg>
+        <Search className="w-4 h-4 text-gray-400" strokeWidth={2} />
         {selectedCity ? (
-          <span className="text-slate-400">
-            <span className="text-slate-200">{selectedCity.name}</span>
-            <span className="text-slate-500"> — search cities…</span>
+          <span className="text-sm text-gray-300">
+            {selectedCity.name}
           </span>
         ) : (
-          'Search cities…'
+          <span className="text-sm text-gray-500">Search cities...</span>
         )}
-        <kbd className="ml-auto hidden rounded-md border border-white/10 px-1.5 text-[10px] text-slate-500 sm:block">
+        <kbd className="ml-auto hidden sm:block px-2 py-1 text-xs text-gray-500 bg-navy-900/50 border border-navy-700/50 rounded">
           /
         </kbd>
       </button>
 
+      {/* Temperature Unit Toggle */}
+      <div className="flex items-center gap-1 bg-navy-800/40 border border-navy-700/50 rounded-full p-1">
+        <button
+          onClick={() => setTemperatureUnit('celsius')}
+          className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all ${
+            temperatureUnit === 'celsius'
+              ? 'bg-primary text-white'
+              : 'text-gray-400 hover:text-white'
+          }`}
+        >
+          °C
+        </button>
+        <button
+          onClick={() => setTemperatureUnit('fahrenheit')}
+          className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all ${
+            temperatureUnit === 'fahrenheit'
+              ? 'bg-primary text-white'
+              : 'text-gray-400 hover:text-white'
+          }`}
+        >
+          °F
+        </button>
+      </div>
+
+      {/* Theme Toggle */}
       <button
-        onClick={handleLocate}
-        title="Use my location"
-        className="glass glass-hover flex items-center justify-center rounded-full p-2.5 text-slate-400"
-        aria-label="Use my location"
+        onClick={toggleTheme}
+        className="flex items-center justify-center w-10 h-10 bg-navy-800/40 hover:bg-navy-800/60 border border-navy-700/50 rounded-full transition-all duration-200"
+        aria-label="Toggle theme"
       >
-        {loading ? (
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/20 border-t-atmos-400" />
+        {darkMode ? (
+          <Moon className="w-4 h-4 text-gray-300" strokeWidth={2} />
         ) : (
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-            <path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7z" />
-            <circle cx="12" cy="9" r="2.5" />
-          </svg>
+          <Sun className="w-4 h-4 text-yellow-400" strokeWidth={2} />
         )}
       </button>
     </header>

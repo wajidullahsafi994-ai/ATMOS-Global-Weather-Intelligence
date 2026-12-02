@@ -23,29 +23,18 @@ const MainLayout = () => {
 
   return (
     <div
-      className={`aurora-bg relative min-h-screen overflow-x-clip text-slate-100 ${
+      className={`relative min-h-screen bg-navy-950 text-slate-100 ${
         animationsEnabled ? '' : 'no-anim'
       }`}
     >
-      {/* drifting aurora blobs */}
-      {animationsEnabled && (
-        <>
-          <div
-            className="aurora-blob animate-aurora-shift left-[-10%] top-[-15%] h-[36rem] w-[36rem]"
-            style={{ background: 'rgba(47,168,224,0.10)' }}
-          />
-          <div
-            className="aurora-blob animate-aurora-shift right-[-12%] top-[10%] h-[40rem] w-[40rem]"
-            style={{ background: 'rgba(139,124,246,0.09)', animationDelay: '-8s' }}
-          />
-        </>
-      )}
+      {/* Subtle gradient overlay */}
+      <div className="fixed inset-0 bg-gradient-to-br from-navy-900/50 via-transparent to-purple-dark/10 pointer-events-none" />
 
       <div className="relative">
         <Sidebar />
-        <div className="md:ml-20 lg:ml-60">
+        <div className="ml-32">
           <Header onSearchClick={() => setSearchOpen(true)} />
-          <main className="mx-auto max-w-7xl p-4 pb-28 md:p-8 md:pb-10 lg:px-10">
+          <main className="p-6">
             <Outlet />
           </main>
         </div>
