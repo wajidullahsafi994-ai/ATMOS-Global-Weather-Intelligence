@@ -65,6 +65,7 @@ const GlobalWeatherMap = () => {
   const [loading, setLoading] = useState(true);
 
   const center = useMemo(() => L.latLng(20, 10), []);
+  const mapApiKey = import.meta.env.VITE_MAP_API_KEY || '';
 
   useEffect(() => {
     setLoading(true);
@@ -90,8 +91,17 @@ const GlobalWeatherMap = () => {
         attributionControl={false}
       >
         <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-          subdomains="abcd"
+          url={
+            mapApiKey
+              ? `https://api.tomtom.com/map/1/tile/basic/main/{z}/{x}/{y}.png?key=${mapApiKey}`
+              : "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          }
+          subdomains={mapApiKey ? [] : ["abcd"]}
+          attribution={
+            mapApiKey
+              ? '&copy; <a href="https://tomtom.com">TomTom</a>'
+              : '&copy; <a href="https://carto.com">CARTO</a>'
+          }
         />
         {MAJOR_CITIES.map((point) => {
           const temp = temps[point.id];
