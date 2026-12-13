@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -10,121 +10,137 @@ body,
   height: 100%;
 }
 
+/* ---- ATMOS AURA Base Styles ---- */
 body {
-  @apply bg-gradient-to-br from-sky-100 via-sky-50 to-blue-50 font-sans text-gray-800 antialiased;
+  @apply bg-aura-night-bg font-sans text-aura-night-text antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* ---- Aurora background ---- */
-.aurora-bg {
-  background:
-    radial-gradient(60rem 40rem at 15% -10%, rgba(47, 168, 224, 0.16), transparent 60%),
-    radial-gradient(50rem 36rem at 85% 0%, rgba(139, 124, 246, 0.14), transparent 60%),
-    radial-gradient(44rem 30rem at 50% 110%, rgba(76, 201, 240, 0.1), transparent 60%),
-    #07080C;
+/* Day theme */
+body.day-theme {
+  @apply bg-aura-day-bg text-aura-day-text;
 }
 
-.aurora-blob {
-  @apply pointer-events-none absolute rounded-full blur-3xl;
-  will-change: transform;
+/* Night theme (default) */
+body.night-theme {
+  @apply bg-aura-night-bg text-aura-night-text;
 }
 
-/* ---- Glass system ---- */
-.glass {
-  @apply border border-white/[0.07] bg-white/[0.04] backdrop-blur-xl;
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
-    0 20px 40px -12px rgba(0, 0, 0, 0.55);
+/* ---- Typography ---- */
+.heading-display {
+  @apply font-serif font-normal tracking-tight;
 }
 
-.glass-hover {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s
-      cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s;
-}
-
-.glass-hover:hover {
-  transform: translateY(-4px);
-  background-color: rgba(255, 255, 255, 0.065);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
-    0 28px 56px -12px rgba(0, 0, 0, 0.65);
-}
-
-/* ---- 3D ---- */
-.scene {
-  perspective: 1200px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.tilt-card {
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  transform: perspective(900px) rotateX(0deg) rotateY(0deg);
-}
-
-.tilt-card:hover {
-  transform: perspective(900px) rotateX(3deg) rotateY(-4deg) translateY(-3px);
-}
-
-/* ---- Weather orb ---- */
-.orb-sphere {
-  background: radial-gradient(
-    circle at 32% 28%,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(255, 255, 255, 0.05) 32%,
-    rgba(10, 14, 22, 0.4) 68%,
-    rgba(6, 8, 13, 0.85) 100%
-  );
-  box-shadow: inset 0 -18px 40px rgba(0, 0, 0, 0.45),
-    0 0 60px 6px rgba(76, 201, 240, 0.25);
-}
-
-.orb-sphere-warm {
-  background: radial-gradient(
-    circle at 32% 28%,
-    rgba(255, 236, 190, 0.35) 0%,
-    rgba(251, 191, 36, 0.14) 34%,
-    rgba(10, 14, 22, 0.4) 68%,
-    rgba(6, 8, 13, 0.85) 100%
-  );
-  box-shadow: inset 0 -18px 40px rgba(0, 0, 0, 0.45),
-    0 0 70px 8px rgba(251, 191, 36, 0.28);
-}
-
-.orb-ring {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 9999px;
-}
-
-/* ---- Typographic details ---- */
 .label-caps {
-  @apply text-[10px] font-semibold uppercase tracking-widest2 text-slate-500;
+  @apply text-[10px] font-semibold uppercase tracking-widest text-opacity-60;
 }
 
-.display-num {
+.metric-value {
   font-variant-numeric: tabular-nums;
-  @apply font-extralight tracking-tight;
+  @apply font-light tracking-tight;
 }
 
-/* ---- Leaflet dark theme ---- */
+/* ---- ATMOS AURA Cards ---- */
+.aura-card {
+  @apply rounded-3xl transition-all duration-200;
+}
+
+/* Night theme cards */
+.night-theme .aura-card {
+  @apply bg-aura-night-surface border border-aura-night-border shadow-aura-night;
+}
+
+.night-theme .aura-card:hover {
+  @apply shadow-aura-lg;
+}
+
+/* Day theme cards */
+.day-theme .aura-card {
+  @apply bg-aura-day-surface border border-aura-day-border shadow-aura-day;
+}
+
+.day-theme .aura-card:hover {
+  @apply shadow-aura-md;
+}
+
+/* ---- Hero Photo Treatment ---- */
+.hero-photo {
+  @apply relative overflow-hidden;
+}
+
+.hero-photo::after {
+  content: '';
+  @apply absolute inset-0 pointer-events-none;
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 20, 30, 0) 0%,
+    rgba(12, 20, 30, 0.7) 70%,
+    rgba(12, 20, 30, 0.95) 100%
+  );
+}
+
+.day-theme .hero-photo::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(239, 236, 228, 0) 0%,
+    rgba(239, 236, 228, 0.6) 70%,
+    rgba(239, 236, 228, 0.9) 100%
+  );
+}
+
+/* ---- Focus Styles (Accessibility) ---- */
+*:focus-visible {
+  @apply outline-none ring-2 ring-offset-2;
+}
+
+.night-theme *:focus-visible {
+  @apply ring-aura-night-accent ring-offset-aura-night-bg;
+}
+
+.day-theme *:focus-visible {
+  @apply ring-aura-day-accent ring-offset-aura-day-bg;
+}
+
+/* ---- Leaflet Map Theming ---- */
 .leaflet-container {
-  background: #0b0e14;
+  @apply rounded-3xl;
+  background: #0C141E;
+}
+
+.day-theme .leaflet-container {
+  background: #EFECE4;
 }
 
 .leaflet-tooltip {
-  background: rgba(17, 23, 37, 0.95) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  color: #f1f5f9 !important;
-  border-radius: 10px !important;
+  background: rgba(20, 34, 48, 0.95) !important;
+  border: 1px solid rgba(48, 66, 81, 0.5) !important;
+  color: #F5F2E9 !important;
+  border-radius: 8px !important;
+  backdrop-filter: blur(8px);
 }
 
-.leaflet-tooltip-top::before {
-  border-top-color: rgba(255, 255, 255, 0.08) !important;
+.day-theme .leaflet-tooltip {
+  background: rgba(250, 248, 242, 0.95) !important;
+  border: 1px solid rgba(206, 207, 200, 0.5) !important;
+  color: #182532 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(20, 34, 48, 0.95) !important;
+  border: 1px solid rgba(48, 66, 81, 0.5) !important;
+  backdrop-filter: blur(12px);
+  border-radius: 12px !important;
+}
+
+.day-theme .leaflet-popup-content-wrapper {
+  background: rgba(250, 248, 242, 0.95) !important;
+  border: 1px solid rgba(206, 207, 200, 0.5) !important;
 }
 
 /* ---- Scrollbars ---- */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -132,17 +148,54 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply rounded-full bg-white/10;
+  @apply rounded-full;
+  background: rgba(48, 66, 81, 0.4);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-white/20;
+  background: rgba(48, 66, 81, 0.6);
 }
 
-/* ---- Animations-off mode (Settings toggle) ---- */
+.day-theme ::-webkit-scrollbar-thumb {
+  background: rgba(206, 207, 200, 0.4);
+}
+
+.day-theme ::-webkit-scrollbar-thumb:hover {
+  background: rgba(206, 207, 200, 0.6);
+}
+
+/* ---- Reduced Motion (Accessibility) ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 .no-anim *,
 .no-anim *::before,
 .no-anim *::after {
-  transition: none !important;
   animation: none !important;
+  transition: none !important;
+}
+
+/* ---- Chart Responsive Container ---- */
+.recharts-wrapper {
+  @apply w-full;
+}
+
+.recharts-surface {
+  @apply overflow-visible;
+}
+
+/* ---- Utility Classes ---- */
+.touch-target {
+  @apply min-h-[44px] min-w-[44px];
+}
+
+.reading-column {
+  @apply mx-auto max-w-2xl;
 }

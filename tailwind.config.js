@@ -5,113 +5,107 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Light sky blue theme from new reference
-        sky: {
-          50: '#F0F9FF',
-          100: '#E0F2FE',
-          200: '#BAE6FD',
-          300: '#7DD3FC',
-          400: '#38BDF8',
-          500: '#0EA5E9',
-          600: '#0284C7',
-          700: '#0369A1',
-          800: '#075985',
-          900: '#0C4A6E',
+        // ATMOS AURA Night Theme - Crisp, inky night palette
+        'aura-night': {
+          bg: '#0C141E',        // Background
+          surface: '#142230',   // Cards and panels
+          text: '#F5F2E9',      // Primary text
+          border: '#304251',    // Borders and dividers
+          accent: '#F2B365',    // Warm amber accent
         },
-        cream: {
-          50: '#FDFCFB',
-          100: '#F5F1E8',
-          200: '#EDE6D8',
-          300: '#E5D9C5',
+        // ATMOS AURA Day Theme - Warm paper palette
+        'aura-day': {
+          bg: '#EFECE4',        // Background
+          surface: '#FAF8F2',   // Cards and panels
+          text: '#182532',      // Primary text
+          border: '#CECFC8',    // Borders and dividers
+          accent: '#28685D',    // Teal accent
         },
-        // Bright cyan/blue accent
-        primary: {
-          light: '#4FC3F7',
-          DEFAULT: '#03A9F4', // Bright blue from reference
-          dark: '#0288D1',
+        // Chart and legend colors (readable in both themes)
+        'aura-chart': {
+          blue: '#5B9BD5',
+          teal: '#28685D',
+          amber: '#F2B365',
+          orange: '#E89A47',
+          green: '#70AD47',
+          red: '#E74C3C',
+          purple: '#9B8DC7',
+          cyan: '#4DC3D1',
         },
-        // Purple for special elements
-        purple: {
-          light: '#BA68C8',
-          DEFAULT: '#9C27B0',
-          dark: '#7B1FA2',
-          gradient: {
-            from: '#9C27B0',
-            to: '#673AB7',
-          },
+        // Temperature heat map
+        'temp': {
+          cold: '#4A90E2',
+          cool: '#5DADE2',
+          mild: '#F2B365',
+          warm: '#E89A47',
+          hot: '#E74C3C',
         },
-        // Heat map colors (keep existing)
-        heat: {
-          cold: '#4472CA',
-          cool: '#5FB3DA',
-          warm: '#FDB462',
-          hot: '#E94B4B',
+        // Air quality scale
+        'aqi': {
+          good: '#70AD47',
+          moderate: '#F2B365',
+          sensitive: '#E89A47',
+          unhealthy: '#E74C3C',
+          'very-unhealthy': '#C0392B',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Inter', 'system-ui', 'sans-serif'],
+        // Sans-serif for controls and metrics
+        sans: [
+          'Inter',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Segoe UI',
+          'Roboto',
+          'Oxygen',
+          'Ubuntu',
+          'Cantarell',
+          'sans-serif',
+        ],
+        // Editorial serif for display headings
+        serif: [
+          'Georgia',
+          'Cambria',
+          'Times New Roman',
+          'Times',
+          'serif',
+        ],
       },
       letterSpacing: {
         widest2: '0.25em',
       },
       borderRadius: {
+        '3xl': '1.5rem',
         '4xl': '2rem',
-        '5xl': '2.75rem',
+        '5xl': '2.5rem',
       },
       boxShadow: {
-        glass: 'inset 0 1px 0 0 rgba(255,255,255,0.06), 0 20px 40px -12px rgba(0,0,0,0.55)',
-        'glass-hover':
-          'inset 0 1px 0 0 rgba(255,255,255,0.1), 0 28px 56px -12px rgba(0,0,0,0.65)',
-        orb: '0 0 80px 8px rgba(76,201,240,0.35), inset 0 -18px 40px rgba(0,0,0,0.45)',
-        'orb-warm': '0 0 90px 10px rgba(251,191,36,0.35), inset 0 -18px 40px rgba(0,0,0,0.45)',
+        'aura-sm': '0 2px 8px rgba(0, 0, 0, 0.1)',
+        'aura-md': '0 4px 16px rgba(0, 0, 0, 0.12)',
+        'aura-lg': '0 8px 24px rgba(0, 0, 0, 0.15)',
+        'aura-night': '0 4px 16px rgba(0, 0, 0, 0.3)',
+        'aura-day': '0 2px 12px rgba(0, 0, 0, 0.08)',
+        'hero-gradient': 'inset 0 -120px 80px -40px rgba(12, 20, 30, 0.9)',
+        'hero-gradient-day': 'inset 0 -120px 80px -40px rgba(239, 236, 228, 0.7)',
       },
       keyframes: {
-        floatY: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-14px)' },
-        },
-        drift: {
-          '0%, 100%': { transform: 'translateX(0)' },
-          '50%': { transform: 'translateX(18px)' },
-        },
-        auroraShift: {
-          '0%, 100%': { transform: 'translate(0,0) scale(1)' },
-          '33%': { transform: 'translate(6%, -4%) scale(1.15)' },
-          '66%': { transform: 'translate(-5%, 5%) scale(1.08)' },
-        },
-        shimmer: {
-          '0%': { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
+        fadeIn: {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
         },
         fadeUp: {
-          from: { opacity: '0', transform: 'translateY(16px)' },
+          from: { opacity: '0', transform: 'translateY(10px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
-        spinSlow: {
-          from: { transform: 'rotate(0deg)' },
-          to: { transform: 'rotate(360deg)' },
-        },
-        rainFall: {
-          from: { transform: 'translateY(-120%)', opacity: '0' },
-          '15%': { opacity: '1' },
-          to: { transform: 'translateY(420%)', opacity: '0' },
-        },
-        snowFall: {
-          from: { transform: 'translateY(-120%) translateX(0) rotate(0deg)', opacity: '0' },
-          '15%': { opacity: '1' },
-          to: { transform: 'translateY(420%) translateX(14px) rotate(180deg)', opacity: '0' },
+        slideIn: {
+          from: { opacity: '0', transform: 'translateX(-10px)' },
+          to: { opacity: '1', transform: 'translateX(0)' },
         },
       },
       animation: {
-        'float-y': 'floatY 7s ease-in-out infinite',
-        drift: 'drift 9s ease-in-out infinite',
-        'aurora-shift': 'auroraShift 22s ease-in-out infinite',
-        shimmer: 'shimmer 2.2s linear infinite',
-        'fade-up': 'fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) both',
-        'spin-slow': 'spinSlow 18s linear infinite',
-        'rain-fall': 'rainFall 1.1s linear infinite',
-        'snow-fall': 'snowFall 3.2s linear infinite',
+        'fade-in': 'fadeIn 150ms ease-out',
+        'fade-up': 'fadeUp 200ms cubic-bezier(0.16, 1, 0.3, 1)',
+        'slide-in': 'slideIn 150ms ease-out',
       },
     },
   },

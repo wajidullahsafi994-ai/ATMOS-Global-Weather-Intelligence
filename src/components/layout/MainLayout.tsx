@@ -5,11 +5,14 @@ import Header from './Header';
 import MobileNavigation from './MobileNavigation';
 import CitySearch from '../search/CitySearch';
 import { useSettingsStore } from '../../store/settingsStore';
+import { useThemeSync } from '../../hooks/useThemeSync';
 
 const MainLayout = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const animationsEnabled = useSettingsStore((s) => s.animationsEnabled);
-  const darkMode = useSettingsStore((s) => s.darkMode);
+  
+  // Sync theme with weather data
+  useThemeSync();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -24,15 +27,11 @@ const MainLayout = () => {
 
   return (
     <div
-      className={`relative min-h-screen ${
-        darkMode
-          ? 'bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100'
-          : 'bg-gradient-to-br from-sky-100 via-sky-50 to-blue-50 text-gray-800'
-      } ${animationsEnabled ? '' : 'no-anim'}`}
+      className={`relative min-h-screen ${animationsEnabled ? '' : 'no-anim'}`}
     >
       <div className="relative">
         <Sidebar />
-        <div className="ml-32">
+        <div className="ml-20">
           <Header onSearchClick={() => setSearchOpen(true)} />
           <main className="p-6">
             <Outlet />

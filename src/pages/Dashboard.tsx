@@ -15,17 +15,17 @@ const Dashboard = () => {
   if (!hasCity) {
     return (
       <div className="flex min-h-[80vh] flex-col items-center justify-center gap-6 text-center">
-        <WeatherOrb condition="partly-cloudy" size={180} className="animate-float-y" />
+        <WeatherOrb condition="partly-cloudy" size={180} className="animate-fade-in" />
         <div>
-          <p className="text-xs uppercase tracking-widest text-gray-500">
-            Global Weather Intelligence
+          <p className="label-caps mb-2">
+            Weather Field Station
           </p>
-          <h1 className="mt-2 text-4xl font-light tracking-tight text-gray-800">
-            A beautiful weather experience
+          <h1 className="heading-display text-5xl mb-3">
+            ATMOS AURA
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-600">
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed opacity-60">
             Press{' '}
-            <kbd className="rounded-md border border-gray-300 bg-white px-1.5 py-0.5 text-[11px]">
+            <kbd className="aura-card px-2 py-1 text-xs">
               /
             </kbd>{' '}
             to search any city on Earth
